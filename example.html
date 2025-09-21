@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Your Designs</title>
+<link href="./output.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 flex flex-col items-center justify-center min-h-screen px-4">
+
+  <h1 class="text-2xl md:text-3xl font-semibold text-center mb-6">
+    Submit your idea and<br>let us make it real
+  </h1>
+
+  <div id="successMessage" class="hidden bg-green-500 text-white p-4 rounded mb-4 text-center">
+    Thank you! Your submission has been sent successfully.
+  </div>
+  
+  <div id="errorMessage" class="hidden bg-red-500 text-white p-4 rounded mb-4 text-center">
+    Oops! Something went wrong. Please try again.
+  </div>
+
+  <form id="submissionForm" class="bg-white p-6 rounded shadow-md w-full max-w-md sm:max-w-lg md:max-w-xl">
+    <div class="mb-4">
+      <label for="name" class="block text-sm font-medium mb-2">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400">
+    </div>
+
+    <div class="mb-4">
+      <label for="email" class="block text-sm font-medium mb-2">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400">
+    </div>
+
+    <div class="mb-4">
+      <label for="figma" class="block text-sm font-medium mb-2">Figma Link</label>
+      <input type="url" id="figma" name="figma" placeholder="https://www.figma.com/..." required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400">
+      <p class="text-xs text-gray-500 mt-1">Please make sure I can duplicate/edit the file</p>
+    </div>
+
+    <div class="mb-4">
+      <label for="project-description" class="block text-sm font-medium mb-2">Tell us about your project</label>
+      <textarea id="project-description" name="project-description" placeholder="Describe your project here..." required class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gray-400"></textarea>
+    </div>
+
+    <div class="flex items-center mb-4">
+      <input type="checkbox" id="consent" name="consent" required class="mr-2 focus:ring-2 focus:ring-gray-400">
+      <label for="consent" class="text-sm text-gray-700">I understand by submitting my work it may be featured</label>
+    </div>
+
+    <button type="submit" class="w-full bg-black text-white py-3 rounded hover:bg-gray-800 transition focus:outline-none focus:ring-2 focus:ring-gray-400">
+      Let's go!
+    </button>
+  </form>
+
+  <footer class="mt-8 text-sm text-gray-600 text-center">
+    made by Piyushh! — 2025
+  </footer>
+
+  <script>
+    document.getElementById('submissionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const formData = new FormData();
+      formData.append('access_key', '7d3e55b8-2636-4e5d-a468-6bc51cfbf592'); // Web3Forms access key
+      formData.append('name', document.getElementById('name').value);
+      formData.append('email', document.getElementById('email').value);
+      formData.append('figma_link', document.getElementById('figma').value);
+      formData.append('project_description', document.getElementById('project-description').value);
+      formData.append('consent', document.getElementById('consent').checked ? 'Yes' : 'No');
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data.success) {
+          document.getElementById('successMessage').classList.remove('hidden');
+          document.getElementById('submissionForm').reset();
+          setTimeout(() => {
+            document.getElementById('successMessage').classList.add('hidden');
+          }, 5000);
+        } else {
+          document.getElementById('errorMessage').classList.remove('hidden');
+          setTimeout(() => {
+            document.getElementById('errorMessage').classList.add('hidden');
+          }, 5000);
+        }
+      })
+      .catch(() => {
+        document.getElementById('errorMessage').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('errorMessage').classList.add('hidden');
+        }, 5000);
+      });
+    });
+  </script>
+
+</body>
+</html>
